@@ -5,3 +5,4 @@ html.js .split-words.in .w>span,
 html.js .in .split-words .w>span{transform:none}
 .eyebrow{flex-wrap:wrap;gap:6px 8px;max-width:100%}
 @media (min-width:860px){.footer-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:980px){.site-nav .nav-cta{color:#03102c!important}}
