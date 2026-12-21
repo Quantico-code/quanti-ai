@@ -1,0 +1,7 @@
+/* QCIB page rendering fixes: heading reveal, text clipping, eyebrow wrap, footer columns. */
+html.js [data-rv].in{clip-path:none}
+html.js [data-rv="wipe"].in{clip-path:inset(0 0 0 0 round 26px)}
+html.js .split-words.in .w>span,
+html.js .in .split-words .w>span{transform:none}
+.eyebrow{flex-wrap:wrap;gap:6px 8px;max-width:100%}
+@media (min-width:860px){.footer-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
