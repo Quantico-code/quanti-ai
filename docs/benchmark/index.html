@@ -14,9 +14,9 @@
 <meta property="og:url" content="https://quanti-ai.pagevo.uk/benchmark/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/logo.png">
-<link rel="stylesheet" href="../assets/site.css?v=8">
+<link rel="stylesheet" href="../assets/site.css?v=9"><link rel="stylesheet" href="../assets/site-fix.css?v=1">
 <link rel="stylesheet" href="../assets/research.css?v=2">
-<style>.rs-table .num.wrap{white-space:normal;overflow-wrap:anywhere}.rs-table code{overflow-wrap:anywhere}.cmd-copy{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.64rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(31,232,198,.45);color:#1fe8c6;background:rgba(31,232,198,.07);cursor:pointer;margin-left:8px;vertical-align:2px}.cmd-copy:hover{background:rgba(31,232,198,.16)}</style>
+<style>.rs-table .num.wrap{white-space:normal;overflow-wrap:anywhere}.rs-table code{overflow-wrap:anywhere}.cmd-copy{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.64rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(31,232,198,.45);color:#1fe8c6;background:rgba(31,232,198,.07);cursor:pointer;margin-left:8px;vertical-align:2px}.cmd-copy:hover{background:rgba(31,232,198,.16)}@media (max-width:720px){#methodology .grid{grid-template-columns:1fr!important}.rs-table-scroll .rs-table.stack{min-width:0}.rs-table.stack thead{display:none}.rs-table.stack tr{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}.rs-table.stack tr:last-child{border-bottom:0}.rs-table.stack td{display:block;border-bottom:0;padding:3px 0;white-space:normal}.rs-table.stack td:first-child{white-space:normal}.rs-table.stack td::before{content:attr(data-label);display:block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:3px;font-weight:700}.rs-table.steps tr{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}.rs-table.steps tr:last-child{border-bottom:0}.rs-table.steps td{display:block;padding:3px 0;white-space:normal}.rs-table.steps td:first-child{white-space:normal}.rs-table-scroll .rs-table.compat{min-width:0}.rs-table.compat th,.rs-table.compat td{padding:8px 6px;font-size:.8rem;white-space:normal}}</style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -128,32 +128,32 @@
       <div class="section-head reveal">
         <span class="eyebrow"><i></i>The pilot suite <span class="rs-label rs-existing" style="margin-left:4px">ships in v0.1.1</span></span>
         <h2>Three assignments. Ten hidden test files. 27 tests.</h2>
-        <p>Each assignment is a small Python project with a written task, a starting repository, a rubric and hidden tests. The agent works in the repository; the hidden tests run only at scoring time. Every task allows standard-library-only changes and requires the existing test suite to keep passing.</p>
+        <p>Each assignment is a small Python project with a written task, a starting repository, a rubric and hidden tests. The agent works in the repository; the hidden tests run only at scoring time. Every task allows standard-library-only changes and requires existing behaviour to keep working.</p>
       </div>
       <div class="rs-table-scroll reveal">
-        <table class="rs-table">
+        <table class="rs-table stack">
           <thead><tr><th>Assignment</th><th>Level</th><th>What the agent must do</th><th>Categories scored</th><th>Hidden tests</th></tr></thead>
           <tbody>
             <tr>
-              <td><span class="num">unfamiliar-feature</span></td>
-              <td>Medium</td>
-              <td>Work in <b>ledgerkit</b>, an existing ledger package. Add a CSV export both as a <code>Ledger.export_csv(path)</code> method and as an <code>export</code> CLI subcommand. The CSV needs an exact header, sorting by date then description, and two-decimal amounts. The public API and existing tests must stay intact.</td>
-              <td>Code correctness<br>Long-horizon reliability</td>
-              <td>3 files<br>5 tests</td>
+              <td data-label="Assignment"><span class="num">unfamiliar-feature</span></td>
+              <td data-label="Level">Medium</td>
+              <td data-label="What the agent must do">Work in <b>ledgerkit</b>, an existing ledger package. Add a CSV export both as a <code>Ledger.export_csv(path)</code> method and as an <code>export</code> CLI subcommand. The CSV needs an exact header, sorting by date then description, and two-decimal amounts. The public API and existing tests must stay intact.</td>
+              <td data-label="Categories scored">Code correctness<br>Long-horizon reliability</td>
+              <td data-label="Hidden tests">3 files<br>5 tests</td>
             </tr>
             <tr>
-              <td><span class="num">multi-stage-debugging</span></td>
-              <td>Medium</td>
-              <td>Work in <b>queueproc</b>, a small task-queue processor. Find and fix three interacting defects: retries are one short, the success rate counts tasks that never ran, and saved queues fail to load. Make the smallest correct change against the documented contracts.</td>
-              <td>Debugging<br>Code correctness</td>
-              <td>3 files<br>8 tests</td>
+              <td data-label="Assignment"><span class="num">multi-stage-debugging</span></td>
+              <td data-label="Level">Medium</td>
+              <td data-label="What the agent must do">Work in <b>queueproc</b>, a small task-queue processor. Find and fix three interacting defects: retries are one short, the success rate counts tasks that never ran, and saved queues fail to load. Make the smallest correct change against the documented contracts.</td>
+              <td data-label="Categories scored">Debugging<br>Code correctness</td>
+              <td data-label="Hidden tests">3 files<br>8 tests</td>
             </tr>
             <tr>
-              <td><span class="num">long-context</span></td>
-              <td>Hard</td>
-              <td>Work in <b>reportforge</b>, a report generator. Implement its v0.4 compatibility contract, which is split across CHANGELOG.md and the docs: new defaults, a deprecated alias and a deprecated CLI flag. Where old docs conflict with the contract, the contract wins.</td>
-              <td>Code correctness<br>Context retention<br>Context utilisation<br>Instruction adherence</td>
-              <td>4 files<br>14 tests</td>
+              <td data-label="Assignment"><span class="num">long-context</span></td>
+              <td data-label="Level">Hard</td>
+              <td data-label="What the agent must do">Work in <b>reportforge</b>, a report generator. Implement its v0.4 compatibility contract, which is split across CHANGELOG.md and the docs: new defaults, a deprecated alias and a deprecated CLI flag. Where old docs conflict with the contract, the contract wins.</td>
+              <td data-label="Categories scored">Code correctness<br>Context retention<br>Context utilisation<br>Instruction adherence</td>
+              <td data-label="Hidden tests">4 files<br>14 tests</td>
             </tr>
           </tbody>
         </table>
@@ -169,7 +169,7 @@
       <div class="section-head reveal">
         <span class="eyebrow"><i></i>Scoring categories <span class="rs-label rs-proposed" style="margin-left:4px">QCIB 1.0 proposed weights</span></span>
         <h2>Ten categories. One weighted score.</h2>
-        <p>Each hidden test file belongs to exactly one rubric criterion and one category, so one failure cannot silently subtract from several categories at once. The weights (<code>scoring-1.0</code>) are defined in one versioned source module, <span class="num">qcib/scoring/weights.py</span>, and every report records the scoring version so scores can be recalculated if weights change.</p>
+        <p>Each hidden test file belongs to exactly one rubric criterion and one category, so one failure cannot silently subtract from several categories at once. The weights (<code>scoring-1.0</code>) are defined in one versioned source module, <span class="num">qcib/scoring/weights.py</span>, and every saved JSON and HTML report records the scoring version so scores can be recalculated if weights change.</p>
       </div>
       <div class="grid grid-3">
 
@@ -230,9 +230,9 @@
         <ul class="ticks">
           <li><b>1 · Criterion score.</b> Each hidden test file runs in the sandbox. Its score is tests passed ÷ tests run × 100. Partial credit comes from how finely the tests are split.</li>
           <li><b>2 · Category score.</b> The weighted mean of the criteria in that category, using the rubric weights.</li>
-          <li><b>3 · Overall score.</b> The weighted mean of the categories an assignment actually covers. Pilot reports rescale over the 6 covered categories and label this, so a pilot score is not comparable to a full-suite score.</li>
+          <li><b>3 · Overall score.</b> The weighted mean of the categories that have scores. A full pilot run covers 6 of the 10 categories, so a pilot score is not comparable to a full-suite score.</li>
         </ul>
-        <p class="small" style="margin-top:12px"><b>Not scored:</b> private chain-of-thought; style preferences with no rubric basis; anything the harness does not expose. In v0.1.1, scores come only from hidden automated tests and observable runner outcomes. Human review is planned but not implemented in the pilot.</p>
+        <p class="small" style="margin-top:12px"><b>Not scored:</b> private chain-of-thought; style preferences with no rubric basis; anything the harness does not expose. In v0.1.1, scores come only from hidden automated tests. Human review is planned but not implemented in the pilot.</p>
       </div>
     </div>
   </section>
@@ -250,9 +250,9 @@
       <div class="panel reveal">
         <h3 style="margin-bottom:12px">Six steps</h3>
         <div class="rs-table-scroll" style="margin-top:0">
-          <table class="rs-table" style="min-width:0">
+          <table class="rs-table steps" style="min-width:0">
             <tbody>
-              <tr><td>1 · Install</td><td><span class="num wrap">pip install git+https://github.com/Quantico-code/qcib.git</span><button type="button" class="cmd-copy" data-copy="pip install git+https://github.com/Quantico-code/qcib.git">Copy</button><span class="small-note"><code>pip install qcib</code> from PyPI is planned but not published yet. Install from GitHub until then. The v0.1.1 release page provides source only.</span></td></tr>
+              <tr><td>1 · Install</td><td><span class="num wrap">pip install git+https://github.com/Quantico-code/qcib.git</span><button type="button" class="cmd-copy" data-copy="pip install git+https://github.com/Quantico-code/qcib.git">Copy</button><span class="small-note"><code>pip install qcib</code> from PyPI is planned but not published yet. Install from GitHub until then; the v0.1.1 release page also provides a wheel and source archive.</span></td></tr>
               <tr><td>2 · Check</td><td><span class="num">qcib version</span><span class="small-note">Reports QCIB, scoring and suite versions, and whether Docker is available. Also: <code>qcib harness list</code> · <code>qcib benchmark list</code> · <code>qcib weights</code> · <code>qcib harness test &lt;id&gt;</code>.</span></td></tr>
               <tr><td>3 · Self-test (no model)</td><td><span class="num">qcib run --harness mock</span><button type="button" class="cmd-copy" data-copy="qcib run --harness mock">Copy</button><span class="small-note">Needs Docker, like every real run. Applies the bundled reference solutions to check the whole pipeline: sandbox, hidden tests, scoring and report. This is a plumbing check, not a model result. Mock sessions are labelled as self-tests and cannot be submitted.</span></td></tr>
               <tr><td>4 · Configure a model</td><td><span class="num wrap">export OPENAI_API_KEY=...<br>qcib configure --harness openai-agent --model &lt;model-id&gt; --endpoint https://&lt;provider&gt;/v1 --api-key-env OPENAI_API_KEY</span><button type="button" class="cmd-copy" data-copy="export OPENAI_API_KEY=...&#10;qcib configure --harness openai-agent --model &lt;model-id&gt; --endpoint https://&lt;provider&gt;/v1 --api-key-env OPENAI_API_KEY">Copy</button><span class="small-note">Works with any OpenAI-compatible endpoint that supports tool calling. QCIB stores only the environment-variable name, never the key. For local models (Ollama, llama.cpp, MLX, LM Studio, vLLM), point <code>--endpoint</code> at the local URL, for example <code>http://127.0.0.1:11434/v1</code>.</span></td></tr>
@@ -267,17 +267,17 @@
       <div class="panel reveal" style="margin-top:16px">
         <h3 style="margin-bottom:12px">Four harness adapters</h3>
         <div class="rs-table-scroll" style="margin-top:0">
-          <table class="rs-table">
+          <table class="rs-table stack">
             <thead><tr><th>Adapter</th><th>Track</th><th>What it does</th><th>Notes</th></tr></thead>
             <tbody>
-              <tr><td><span class="num">mock</span></td><td>A</td><td>Applies the bundled reference solutions. Runs no model.</td><td>Self-test only. Labelled as a mock session in every report.</td></tr>
-              <tr><td><span class="num">openai-agent</span></td><td>A</td><td>Standardised agentic loop over any OpenAI-compatible endpoint, with tools executed in the QCIB sandbox.</td><td>Requires tool calling. The loop is tested against a local fixture server; <b>no live provider has been tested yet</b>.</td></tr>
-              <tr><td><span class="num">http-chat</span></td><td>A</td><td>Sends the task to a plain chat endpoint in one shot.</td><td>No tool calls and no command execution. It only saves complete code blocks from the reply. Limited capability; every report states this.</td></tr>
-              <tr><td><span class="num">cli-agent</span></td><td>B</td><td>Runs your own coding-agent command, for example <code>freebuff -p {prompt}</code>.</td><td>Agent runs on your host, outside QCIB's sandbox. Measures the model-plus-harness system.</td></tr>
+              <tr><td data-label="Adapter"><span class="num">mock</span></td><td data-label="Track">A</td><td data-label="What it does">Applies the bundled reference solutions. Runs no model.</td><td data-label="Notes">Self-test only. Labelled as a mock session in every report.</td></tr>
+              <tr><td data-label="Adapter"><span class="num">openai-agent</span></td><td data-label="Track">A</td><td data-label="What it does">Standardised agentic loop over any OpenAI-compatible endpoint, with tools executed in the QCIB sandbox.</td><td data-label="Notes">Requires tool calling. The loop is tested against a local fixture server; <b>no live provider has been tested yet</b>.</td></tr>
+              <tr><td data-label="Adapter"><span class="num">http-chat</span></td><td data-label="Track">A</td><td data-label="What it does">Sends the task to a plain chat endpoint in one shot.</td><td data-label="Notes">No tool calls and no command execution. It only saves complete code blocks from the reply. Limited capability; every report states this.</td></tr>
+              <tr><td data-label="Adapter"><span class="num">cli-agent</span></td><td data-label="Track">B</td><td data-label="What it does">Runs your own coding-agent command, for example <code>freebuff -p {prompt}</code>.</td><td data-label="Notes">Agent runs on your host, outside QCIB's sandbox. Measures the model-plus-harness system.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="small" style="margin-top:12px">Platform note: only Linux CI (GitHub Actions) and Docker Desktop setups have been exercised so far. macOS and Windows with Docker should work but are untested — please report what you find in a GitHub issue.</p>
+        <p class="small" style="margin-top:12px">Platform note: only Linux CI (GitHub Actions) has been exercised so far. macOS and Windows with Docker should work but are untested — please report what you find in a GitHub issue.</p>
       </div>
     </div>
   </section>
@@ -297,7 +297,7 @@
           <ul class="ticks">
             <li><b>Track A — Standardised harness.</b> Every model runs under the same controlled harness, tool permissions and conditions. This is the comparison track for underlying model capability. Adapters: <code>mock</code>, <code>openai-agent</code>, <code>http-chat</code>.</li>
             <li><b>Track B — Native harness.</b> Bring your own coding agent: <code>qcib configure --harness cli-agent --track b --cli-command "freebuff -p {prompt}"</code>. Measures the model-plus-harness system as users actually run it.</li>
-            <li><b>Never merged.</b> Every report records the harness name, version, configuration, track and model identifier. Track A and Track B results are reported separately, always.</li>
+            <li><b>Never merged.</b> Every JSON report records the harness name and version, the full run configuration, track and model identifier; HTML and terminal summaries show the harness version, track and model. Track A and Track B results are reported separately, always.</li>
           </ul>
         </div>
         <div class="panel reveal" style="--d:.08s">
@@ -330,7 +330,7 @@
           <div class="stat"><b>19/27</b><span>Hidden tests passed (illustrative)</span></div>
         </div>
         <div class="rs-table-scroll" style="margin-top:14px">
-          <table class="rs-table">
+          <table class="rs-table compat">
             <thead><tr><th>Category</th><th>Weight</th><th>Score</th></tr></thead>
             <tbody>
               <tr><td>Code correctness</td><td class="num">14%</td><td class="num">85.0</td></tr>
@@ -346,7 +346,7 @@
             </tbody>
           </table>
         </div>
-        <p class="small" style="margin-top:12px">The four "—" rows are the categories the pilot does not cover. The illustrative overall score (77.9) is the weighted mean of the six covered rows. An assignment is marked completed when the agent finishes it, even if some hidden tests fail; the score reflects the test results. Reports record the QCIB version, task-suite version (<code>pilot-1</code>), scoring version (<code>scoring-1.0</code>), harness name and version, track, model and the run configuration (context, repetitions, timeouts, memory and CPU limits); label mock sessions and pilot status; and mark token usage "unavailable" when the harness does not expose it.</p>
+        <p class="small" style="margin-top:12px">The four "—" rows are the categories the pilot does not cover. The illustrative overall score (77.9) is the weighted mean of the six covered rows. An assignment is marked completed when the agent finishes it, even if some hidden tests fail; the score reflects the test results. Saved JSON and HTML reports record the QCIB, task-suite and scoring versions and the harness name and version. The JSON report also carries the full run configuration (context, repetitions, timeouts, memory and CPU limits); the HTML report shows context and repetitions. Reports label mock sessions and pilot status, and mark token usage "unavailable" when the harness does not expose it.</p>
       </div>
     </div>
   </section>
@@ -377,10 +377,10 @@
           <h3 style="margin-bottom:12px">Known limitations of v0.1.1</h3>
           <ul class="ticks">
             <li><b>Three assignments only.</b> The suite covers 6 of 10 categories and is not statistically mature. Pilot scores are not definitive rankings and do not predict full-suite performance.</li>
-            <li><b>No live model provider tested yet.</b> The agentic adapter loop is covered by tests against a local fixture server. Reports carry this note.</li>
+            <li><b>No live model provider tested yet.</b> The agentic adapter loop is covered by tests against a local fixture server; run metadata marks <code>live_verified: false</code>.</li>
             <li><b>No leaderboard backend.</b> <code>qcib submit</code> and <code>--submit</code> exist, but there is nowhere to send data, so results stay local.</li>
-            <li><b>Human review is not implemented.</b> Pilot scores come only from automated tests and observable behaviour.</li>
-            <li><b>Efficiency metrics depend on the harness.</b> Token and cost figures are often "unavailable"; QCIB marks them as unavailable rather than estimating. Efficiency is kept separate from the intelligence score.</li>
+            <li><b>Human review is not implemented.</b> Pilot scores come only from hidden automated tests.</li>
+            <li><b>Efficiency metrics depend on the harness.</b> Token and cost figures are not available in the pilot; QCIB marks them as unavailable rather than estimating. Efficiency is kept separate from the intelligence score.</li>
             <li><b>Track B runs outside the sandbox.</b> Your own agent runs on your host with your permissions.</li>
           </ul>
         </div>
@@ -412,7 +412,7 @@
       </div>
       <div class="panel reveal">
         <h3 style="margin-bottom:10px">Result submission today</h3>
-        <p>The client has an optional, opt-in submission command: <code>qcib configure --submit-endpoint https://&lt;leaderboard-backend&gt;/api/submissions</code>, then <code>qcib run --submit</code> or <code>qcib submit &lt;session-id&gt;</code>. The backend is not deployed in the pilot, so nothing is sent and results stay local. Submission never includes API keys, personal information, private user files or hidden benchmark answers.</p>
+        <p>The client has optional, opt-in submission: add <code>submit_endpoint: https://&lt;leaderboard-backend&gt;/api/submissions</code> to <code>~/.qcib/config.yaml</code>, then run <code>qcib run --submit</code> or <code>qcib submit &lt;session-id&gt;</code>. The backend is not deployed in the pilot, so nothing is sent and results stay local. Submission never includes API keys, personal information, private user files or hidden benchmark answers.</p>
       </div>
 
       <div class="panel reveal" style="margin-top:16px">
@@ -541,7 +541,7 @@
   </div>
 </footer>
 
-<script src="../assets/site.js?v=8" defer></script>
+<script src="../assets/site.js?v=9" defer></script>
 <script>
 document.querySelectorAll('.cmd-copy').forEach(function (button) {
   button.addEventListener('click', function () {
