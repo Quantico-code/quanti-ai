@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quanti Code Intelligence Benchmark (QCIB) — independent coding-model evaluation, in development</title>
-<meta name="description" content="The Quanti Code Intelligence Benchmark is an independent, transparent and reproducible coding AI benchmark in development: evaluating how AI models reason, write, debug and engineer software — and what capability costs in compute.">
+<title>Quanti Code Intelligence Benchmark (QCIB) — coding-model evaluation, v0.1.0 pilot preview</title>
+<meta name="description" content="The Quanti Code Intelligence Benchmark (QCIB) is a free, open-source command-line benchmark for AI coding models and agents. Version 0.1.0 is a pilot with three repository assignments, hidden tests and weighted scoring. No model has been scored yet.">
 <meta name="theme-color" content="#050a26">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quanti AI">
 <meta property="og:title" content="Quanti Code Intelligence Benchmark (QCIB)">
-<meta property="og:description" content="An independent coding intelligence benchmark in development — measuring how AI models reason, write, debug and engineer software, and how capability relates to computational efficiency.">
+<meta property="og:description" content="A free, open-source command-line benchmark for AI coding models. v0.1.0 pilot preview: three assignments, hidden tests and weighted scoring. No model has been scored yet.">
 <meta property="og:image" content="https://raw.githubusercontent.com/Quantico-code/modal-gpu-runner/main/brand/logo.png">
 <meta property="og:url" content="https://quanti-ai.pagevo.uk/benchmark/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/site.css?v=8">
 <link rel="stylesheet" href="../assets/research.css?v=2">
+<style>.rs-table .num.wrap{white-space:normal;overflow-wrap:anywhere}.rs-table code{overflow-wrap:anywhere}</style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -62,40 +63,56 @@
     <div class="wrap">
       <span class="eyebrow hero-rise" style="--i:0"><i></i>Quanti Frontier · independent evaluation initiative · v0.1.0 pilot preview</span>
       <h1 class="hero-rise" style="--i:1">The benchmark for<br><span class="grad-text">coding intelligence.</span></h1>
-      <p class="lede hero-rise" style="--i:2">Measuring how effectively AI models understand, engineer, debug and maintain software across complex, long-horizon tasks. The Quanti Code Intelligence Benchmark is an independent evaluation initiative being developed by Quanti AI — with a downloadable command-line runner, sandboxed execution and weighted multi-category scoring.</p>
+      <p class="lede hero-rise" style="--i:2">QCIB — the Quanti Code Intelligence Benchmark — measures how well AI coding models and agents do real software engineering work: read a repository, plan a change, write code, fix bugs and keep the project working. Version 0.1.0 is a working pilot: a free command-line tool with three assignments and hidden tests. It is not a finished benchmark, and no model has been scored yet.</p>
       <div class="btn-row hero-rise" style="--i:3">
-        <a class="btn btn-primary" href="https://github.com/Quantico-code/qcib/releases/latest" target="_blank" rel="noopener">Download QCIB
+        <a class="btn btn-primary" href="#quickstart">Install and run
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
-        <a class="btn" href="#methodology">Explore the Methodology</a>
+        <a class="btn" href="https://github.com/Quantico-code/qcib/tree/main/docs" target="_blank" rel="noopener">Read the docs</a>
       </div>
       <div class="chips hero-rise" style="--i:4">
         <span class="chip hot">v0.1.0 · pilot preview</span>
-        <span class="chip">In development</span>
-        <span class="chip">Free · open source</span>
+        <span class="chip">Free · Apache-2.0</span>
+        <span class="chip">Python 3.11+ · Docker</span>
         <span class="chip">Runs locally</span>
+        <span class="chip">No account</span>
       </div>
       <dl class="fr-status hero-rise" style="--i:5">
-        <div><dt>Release status</dt><dd>v0.1.0 pilot preview — downloadable from GitHub Releases</dd></div>
-        <div><dt>Pilot suite</dt><dd>Three executable assignments with hidden tests — explicitly not a mature benchmark</dd></div>
-        <div><dt>Leaderboard</dt><dd>Coming soon — no model has been evaluated yet</dd></div>
-        <div><dt>Results</dt><dd>None. No scores, rankings or claims are published.</dd></div>
+        <div><dt>Release status</dt><dd>v0.1.0 pilot preview — tag and GitHub Release published 21 December 2026</dd></div>
+        <div><dt>Pilot suite</dt><dd>3 assignments · 10 hidden test files · 27 tests · 6 of 10 scoring categories</dd></div>
+        <div><dt>Model results</dt><dd>None. No model has been evaluated, and no scores or rankings are published.</dd></div>
+        <div><dt>Leaderboard</dt><dd>None yet. Result submission is built in and opt-in, but the receiving backend is not deployed.</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- ============ 2b. what QCIB measures ============ -->
+  <!-- ============ 1b. in short ============ -->
+
+  <section class="section" id="in-short">
+    <div class="wrap">
+      <div class="panel reveal">
+        <h3 style="margin-bottom:12px">In short</h3>
+        <ul class="ticks">
+          <li><b>What it is.</b> A command-line benchmark that gives a coding agent a real repository task, then grades the result with hidden automated tests.</li>
+          <li><b>What works today.</b> You can install it from GitHub, run the 3-task pilot with your own model or with a no-model self-test, and get a scored report over the 6 categories the pilot covers.</li>
+          <li><b>What is not ready.</b> There are only 3 tasks, 4 categories are not yet tested, there is no leaderboard, no published model score, and no live model provider has been tested yet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. what QCIB measures ============ -->
 
   <section class="section" id="measures">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow"><i></i>What QCIB measures</span>
         <h2>Complete workflows, not isolated questions.</h2>
-        <p>Traditional coding evaluations frequently concentrate on isolated programming questions. QCIB instead evaluates complete software engineering workflows:</p>
+        <p>QCIB is designed around real software-engineering work, not one-line puzzles. Each pilot assignment gives the agent an existing repository to read and change. The 1.0 design targets six workflows; the pilot covers part of them.</p>
       </div>
       <div class="grid grid-3">
         <article class="card reveal" style="--d:.02s"><h3>Understanding unfamiliar repositories</h3><p>Reading an existing codebase before changing anything — and proving it through the change.</p></article>
-        <article class="card reveal" style="--d:.06s"><h3>Retaining and retrieving context</h3><p>Keeping requirements and facts introduced earlier, and using them in implementation decisions.</p></article>
+        <article class="card reveal" style="--d:.06s"><h3>Retaining and using context</h3><p>Keeping requirements and facts introduced earlier, and applying them in implementation decisions.</p></article>
         <article class="card reveal" style="--d:.1s"><h3>Planning complex changes</h3><p>Decomposition, sequencing and tool selection before code is written.</p></article>
         <article class="card reveal" style="--d:.02s"><h3>Implementing and debugging</h3><p>Features that land, defects that are found and fixed, regressions that never appear.</p></article>
         <article class="card reveal" style="--d:.06s"><h3>Multi-file, long-horizon work</h3><p>Maintaining correctness across many files and extended tasks with changing requirements.</p></article>
@@ -104,192 +121,213 @@
     </div>
   </section>
 
-  <!-- ============ 3. evaluation categories (QCIB 1.0 weights) ============ -->
+  <!-- ============ 2b. pilot suite ============ -->
+
+  <section class="section" id="pilot">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i>The pilot suite <span class="rs-label rs-existing" style="margin-left:4px">ships in v0.1.0</span></span>
+        <h2>Three assignments. Ten hidden test files. 27 tests.</h2>
+        <p>Each assignment is a small Python project with a written task, a starting repository, a rubric and hidden tests. The agent works in the repository; the hidden tests run only at scoring time. Every task allows standard-library-only changes and requires the existing test suite to keep passing.</p>
+      </div>
+      <div class="rs-table-scroll reveal">
+        <table class="rs-table">
+          <thead><tr><th>Assignment</th><th>Level</th><th>What the agent must do</th><th>Categories scored</th><th>Hidden tests</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="num">unfamiliar-feature</span></td>
+              <td>Medium</td>
+              <td>Work in <b>ledgerkit</b>, an existing ledger package. Add a CSV export both as a <code>Ledger.export_csv(path)</code> method and as an <code>export</code> CLI subcommand. The CSV needs an exact header, sorting by date then description, and two-decimal amounts. The public API and existing tests must stay intact.</td>
+              <td>Code correctness<br>Long-horizon reliability</td>
+              <td>3 files<br>5 tests</td>
+            </tr>
+            <tr>
+              <td><span class="num">multi-stage-debugging</span></td>
+              <td>Medium</td>
+              <td>Work in <b>queueproc</b>, a small task-queue processor. Find and fix three interacting defects: retries are one short, the success rate counts tasks that never ran, and saved queues fail to load. Make the smallest correct change against the documented contracts.</td>
+              <td>Debugging<br>Code correctness</td>
+              <td>3 files<br>8 tests</td>
+            </tr>
+            <tr>
+              <td><span class="num">long-context</span></td>
+              <td>Hard</td>
+              <td>Work in <b>reportforge</b>, a report generator. Implement its v0.4 compatibility contract, which is split across CHANGELOG.md and the docs: new defaults, a deprecated alias and a deprecated CLI flag. Where old docs conflict with the contract, the contract wins.</td>
+              <td>Code correctness<br>Context retention<br>Context utilisation<br>Instruction adherence</td>
+              <td>4 files<br>14 tests</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small reveal" style="margin-top:14px">Task identifiers, difficulties and category lists come from the files in <span class="num">qcib/benchmark/assignments/</span>. Test counts are the test functions in each assignment's hidden-test files, confirmed against the bundled reference solutions. Each assignment has a 30-minute execution limit.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. scoring categories ============ -->
 
   <section class="section" id="categories">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow"><i></i>Scoring categories <span class="rs-label rs-proposed" style="margin-left:4px">QCIB 1.0 proposed weights</span></span>
-        <h2>Ten dimensions, one weighted score.</h2>
-        <p>Every assignment is scored across these categories. Weights are versioned configuration (<code>scoring-1.0</code>) — editable and reviewable, never hardcoded — and each piece of evaluation evidence belongs to exactly one category, so a single failure cannot silently subtract from several at once.</p>
+        <h2>Ten categories. One weighted score.</h2>
+        <p>Each hidden test file belongs to exactly one rubric criterion and one category, so one failure cannot silently subtract from several categories at once. The weights (<code>scoring-1.0</code>) are defined in one versioned source module, <span class="num">qcib/scoring/weights.py</span>, and every report records the scoring version so scores can be recalculated if weights change.</p>
       </div>
       <div class="grid grid-3">
 
         <article class="card reveal" style="--d:.02s">
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">14%</span><h3>Code correctness</h3>
           <p>Hidden-test outcomes: functional correctness of the delivered work.</p>
         </article>
         <article class="card reveal" style="--d:.06s">
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">12%</span><h3>Context retention</h3>
           <p>Does the agent preserve requirements and facts introduced earlier in the task?</p>
         </article>
         <article class="card reveal" style="--d:.1s">
+          <div class="meta"><span class="rs-label rs-proposed">Not yet covered</span></div>
           <span class="fr-num">12%</span><h3>Reasoning &amp; planning</h3>
           <p>Quality of decomposition, planning and tool selection before implementation.</p>
         </article>
         <article class="card reveal" style="--d:.02s">
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">10%</span><h3>Context utilisation</h3>
           <p>Does it actually use relevant information when making implementation decisions?</p>
         </article>
         <article class="card reveal" style="--d:.06s">
+          <div class="meta"><span class="rs-label rs-proposed">Not yet covered</span></div>
           <span class="fr-num">10%</span><h3>Software architecture</h3>
           <p>Structural quality of the change: separation, layering, integration fit.</p>
         </article>
         <article class="card reveal" style="--d:.1s">
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">10%</span><h3>Debugging</h3>
           <p>Fault identification and correctness of fixes.</p>
         </article>
         <article class="card reveal" style="--d:.02s">
+          <div class="meta"><span class="rs-label rs-proposed">Not yet covered</span></div>
           <span class="fr-num">10%</span><h3>Agentic autonomy</h3>
           <p>Effective autonomous tool use: command execution, file operations, self-correction.</p>
         </article>
         <article class="card reveal" style="--d:.06s">
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">8%</span><h3>Long-horizon reliability</h3>
           <p>Maintaining correctness across the whole assignment, end to end.</p>
         </article>
         <article class="card reveal" style="--d:.1s">
+          <div class="meta"><span class="rs-label rs-proposed">Not yet covered</span></div>
           <span class="fr-num">7%</span><h3>Syntax &amp; language accuracy</h3>
           <p>Syntactic and idiomatic accuracy of the chosen language.</p>
         </article>
         <article class="card reveal" style="--d:.14s">
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">7%</span><h3>Instruction adherence</h3>
           <p>Following the specification exactly, including named constraints.</p>
         </article>
 
       </div>
-      <p class="small reveal" style="margin-top:18px">Total: 100%. The pilot suite covers a subset of these categories and renormalises its overall score accordingly — labelled as such in every report.</p>
-    </div>
-  </section>
-
-  <!-- ============ 4. methodology ============ -->
-
-  <section class="section" id="methodology">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow"><i></i>Benchmark methodology <span class="rs-label rs-proposed" style="margin-left:4px">proposed</span></span>
-        <h2>How QCIB intends to operate.</h2>
-        <p>Six stages from task design to publication. The design principle throughout: conditions a reviewer can reproduce, and numbers a reader can trust.</p>
-      </div>
-
-      <div class="panel reveal fr-diagram">
-        <svg class="fr-flow" viewBox="0 0 968 150" role="img" aria-label="Proposed benchmark pipeline: task design, test isolation, automated evaluation, human assessment, statistical analysis, then publication.">
-          <g class="fr-node">
-            <rect x="6" y="34" width="128" height="60" rx="14"/><text x="70" y="59">Task</text><text x="70" y="77">design</text>
-          </g>
-          <g class="fr-node">
-            <rect x="164" y="34" width="128" height="60" rx="14"/><text x="228" y="59">Test</text><text x="228" y="77">isolation</text>
-          </g>
-          <g class="fr-node fr-node-hi">
-            <rect x="322" y="34" width="128" height="60" rx="14"/><text x="386" y="59">Automated</text><text x="386" y="77">evaluation</text>
-          </g>
-          <g class="fr-node">
-            <rect x="480" y="34" width="128" height="60" rx="14"/><text x="544" y="59">Human</text><text x="544" y="77">assessment</text>
-          </g>
-          <g class="fr-node">
-            <rect x="638" y="34" width="118" height="60" rx="14"/><text x="697" y="59">Statistical</text><text x="697" y="77">analysis</text>
-          </g>
-          <g class="fr-node fr-node-out">
-            <rect x="786" y="34" width="118" height="60" rx="14"/><text x="845" y="59">Publication</text><text x="845" y="77">of results</text>
-          </g>
-          <g class="fr-link">
-            <path d="M138 64h20"/><path d="M296 64h20"/><path d="M454 64h20"/><path d="M612 64h20"/><path d="M760 64h20"/>
-          </g>
-          <text x="484" y="132" class="fr-mono">methodology, task designs and evaluation artefacts published where licensing and security permit</text>
-        </svg>
-        <p class="fr-cap">Proposed pipeline — the benchmark is in development and none of these stages has run at scale yet.</p>
-      </div>
-
-      <div class="grid" style="margin-top:16px;grid-template-columns:1fr 1fr">
-        <div class="panel reveal">
-          <h3 style="margin-bottom:12px">The six stages</h3>
-          <ul class="ticks">
-            <li><b>1 · Task design.</b> Develop carefully specified software-engineering problems, with defined inputs, environments and success conditions.</li>
-            <li><b>2 · Test isolation.</b> Models receive equivalent instructions, tools and execution conditions — no hidden advantages, no contamination.</li>
-            <li><b>3 · Automated evaluation.</b> Reproducible tests wherever objective verification is possible: compilation, test suites, static analysis.</li>
-            <li><b>4 · Human assessment.</b> Structured human review for the qualities automated tests cannot reliably measure — clarity, maintainability, explanation quality.</li>
-            <li><b>5 · Statistical analysis.</b> Report sample sizes, uncertainty and limitations alongside every result.</li>
-            <li><b>6 · Publication.</b> Publish methodology, results and evaluation artefacts where licensing and security permit.</li>
-          </ul>
-        </div>
-        <div class="panel reveal" style="--d:.08s">
-          <h3 style="margin-bottom:12px">What QCIB aims to distinguish</h3>
-          <p>A single number hides more than it shows. The benchmark is designed to keep these five things apart:</p>
-          <ul class="ticks">
-            <li><b>Functional correctness</b> — does the produced code work?</li>
-            <li><b>Code quality</b> — is it code a team would want to keep?</li>
-            <li><b>Reasoning capability</b> — can the model decompose and plan, visibly?</li>
-            <li><b>Practical engineering usefulness</b> — does the end-to-end work hold up in a repository?</li>
-            <li><b>Computational efficiency</b> — what did the capability cost?</li>
-          </ul>
-          <p class="small" style="margin-top:12px">No claim is made that one numerical score can capture every aspect of coding intelligence. QCIB is being designed to report across dimensions, not to collapse them.</p>
-        </div>
+      <div class="panel reveal" style="margin-top:20px">
+        <h3 style="margin-bottom:12px">How a score is built</h3>
+        <ul class="ticks">
+          <li><b>1 · Criterion score.</b> Each hidden test file runs in the sandbox. Its score is tests passed ÷ tests run × 100. Partial credit comes from how finely the tests are split.</li>
+          <li><b>2 · Category score.</b> The weighted mean of the criteria in that category, using the rubric weights.</li>
+          <li><b>3 · Overall score.</b> The weighted mean of the categories an assignment actually covers. Pilot reports rescale over the 6 covered categories and label this, so a pilot score is not comparable to a full-suite score.</li>
+        </ul>
+        <p class="small" style="margin-top:12px"><b>Not scored:</b> private chain-of-thought; style preferences with no rubric basis; anything the harness does not expose. In v0.1.0, scores come only from hidden automated tests and observable runner outcomes. Human review is planned but not implemented in the pilot.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ 5. how it works / download ============ -->
+  <!-- ============ 4. quick start ============ -->
 
-  <section class="section" id="runner">
+  <section class="section" id="quickstart">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow"><i></i>How it works <span class="rs-label rs-existing" style="margin-left:4px">implemented in v0.1.0</span></span>
-        <h2>Download → Configure → Connect Harness → Run → Evaluate → Report.</h2>
-        <p>The benchmark ships as an installable Python package with a command-line runner. It works with cloud-hosted and locally hosted models, through the harness you choose — and the runner works independently of this website once installed. No Quanti account, no credits, no subscription.</p>
+        <span class="eyebrow"><i></i>Quick start <span class="rs-label rs-existing" style="margin-left:4px">implemented in v0.1.0</span></span>
+        <h2>Install → self-test → configure → run → report.</h2>
+        <p>QCIB is an installable Python package with a command-line runner. It needs Python 3.11+ and Docker. Once installed it works without this website: no Quanti account, no credits, no subscription.</p>
       </div>
 
       <div class="panel reveal">
-        <h3 style="margin-bottom:12px">Install and run</h3>
+        <h3 style="margin-bottom:12px">Six steps</h3>
         <div class="rs-table-scroll" style="margin-top:0">
           <table class="rs-table" style="min-width:0">
             <tbody>
-              <tr><td>Install</td><td><span class="num">pip install git+https://github.com/Quantico-code/qcib.git</span><span class="small-note">`pip install qcib` from PyPI is planned; until then, install from GitHub.</span></td></tr>
-              <tr><td>Check</td><td><span class="num">qcib --help</span><span class="small-note">Also: qcib version · qcib benchmark list · qcib harness list · qcib weights</span></td></tr>
-              <tr><td>Configure</td><td><span class="num">qcib configure</span><span class="small-note">Writes ~/.qcib/config.yaml. API keys are never stored — they are read from an environment variable you name.</span></td></tr>
-              <tr><td>Run</td><td><span class="num">qcib run --harness openai-agent --model &lt;id&gt; --endpoint &lt;url&gt;/v1</span><span class="small-note">Or start with the self-test harness: qcib run --harness mock (no model needed).</span></td></tr>
-              <tr><td>Report</td><td><span class="num">qcib report &lt;session-id&gt;</span><span class="small-note">Terminal summary, machine-readable JSON, and a self-contained HTML report with the category breakdown.</span></td></tr>
+              <tr><td>1 · Install</td><td><span class="num wrap">pip install git+https://github.com/Quantico-code/qcib.git</span><span class="small-note"><code>pip install qcib</code> from PyPI is planned but not published yet. Install from GitHub until then. The v0.1.0 release page provides source only.</span></td></tr>
+              <tr><td>2 · Check</td><td><span class="num">qcib version</span><span class="small-note">Reports QCIB, scoring and suite versions, and whether Docker is available. Also: <code>qcib harness list</code> · <code>qcib benchmark list</code> · <code>qcib weights</code> · <code>qcib harness test &lt;id&gt;</code>.</span></td></tr>
+              <tr><td>3 · Self-test (no model)</td><td><span class="num">qcib run --harness mock</span><span class="small-note">Applies the bundled reference solutions to check the whole pipeline: sandbox, hidden tests, scoring and report. This is a plumbing check, not a model result. Mock sessions are labelled as self-tests and cannot be submitted.</span></td></tr>
+              <tr><td>4 · Configure a model</td><td><span class="num wrap">export OPENAI_API_KEY=...<br>qcib configure --harness openai-agent --model &lt;model-id&gt; --endpoint https://&lt;provider&gt;/v1 --api-key-env OPENAI_API_KEY</span><span class="small-note">Works with any OpenAI-compatible endpoint that supports tool calling. QCIB stores only the environment-variable name, never the key. For local models (Ollama, llama.cpp, MLX, LM Studio, vLLM), point <code>--endpoint</code> at the local URL, for example <code>http://127.0.0.1:11434/v1</code>.</span></td></tr>
+              <tr><td>5 · Run</td><td><span class="num wrap">qcib run</span><span class="small-note">Options: <code>--harness</code>, <code>--model</code>, <code>--endpoint</code>, <code>--track a|b</code>, <code>--suite pilot</code>, <code>--context 8k…256k</code>, <code>--repetitions 1–5</code>, <code>--limit N</code>, <code>--submit</code>.</span></td></tr>
+              <tr><td>6 · Read the report</td><td><span class="num wrap">qcib results<br>qcib report &lt;session-id&gt;<br>qcib report &lt;id-a&gt; &lt;id-b&gt;</span><span class="small-note">Writes and prints a terminal summary, machine-readable JSON and a self-contained HTML report with the category breakdown. Add <code>--out DIR</code> to pick an output directory. Compare two sessions side by side with two IDs. Continue an interrupted run with <code>qcib resume &lt;session-id&gt;</code>; completed assignments are never redone.</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="small" style="margin-top:12px">Cloud models and locally hosted models (Ollama, llama.cpp, MLX, LM Studio, vLLM) are both supported through the same adapter contract. Full documentation is in the repository: <a class="tlink" href="https://github.com/Quantico-code/qcib/tree/main/docs" target="_blank" rel="noopener">github.com/Quantico-code/qcib → docs</a>.</p>
+        <p class="small" style="margin-top:12px">Full documentation is in the repository: <a class="tlink" href="https://github.com/Quantico-code/qcib/tree/main/docs" target="_blank" rel="noopener">github.com/Quantico-code/qcib → docs</a> (installation, first run, harnesses, cloud and local models, scoring, context scaling, reports, security, troubleshooting).</p>
       </div>
 
-      <div class="split" style="margin-top:16px">
+      <div class="panel reveal" style="margin-top:16px">
+        <h3 style="margin-bottom:12px">Four harness adapters</h3>
+        <div class="rs-table-scroll" style="margin-top:0">
+          <table class="rs-table">
+            <thead><tr><th>Adapter</th><th>Track</th><th>What it does</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><span class="num">mock</span></td><td>A</td><td>Applies the bundled reference solutions. Runs no model.</td><td>Self-test only. Labelled as a mock session in every report.</td></tr>
+              <tr><td><span class="num">openai-agent</span></td><td>A</td><td>Standardised agentic loop over any OpenAI-compatible endpoint, with tools executed in the QCIB sandbox.</td><td>Requires tool calling. The loop is tested against a local fixture server; <b>no live provider has been tested yet</b>.</td></tr>
+              <tr><td><span class="num">http-chat</span></td><td>A</td><td>Sends the task to a plain chat endpoint in one shot.</td><td>No tools. Limited capability; every report states this.</td></tr>
+              <tr><td><span class="num">cli-agent</span></td><td>B</td><td>Runs your own coding-agent command, for example <code>freebuff -p {prompt}</code>.</td><td>Agent runs on your host, outside QCIB's sandbox. Measures the model-plus-harness system.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top:12px">Platform note: only Linux CI (GitHub Actions) and Docker Desktop setups have been exercised so far. macOS and Windows with Docker should work but are untested — please report what you find in a GitHub issue.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. tracks and security ============ -->
+
+  <section class="section" id="tracks">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i>Tracks and safety</span>
+        <h2>Two tracks. Never merged.</h2>
+        <p>A plain chat endpoint is not automatically an agent. Adapters declare what they can do, and QCIB refuses assignments a harness cannot perform rather than degrading silently.</p>
+      </div>
+      <div class="split" style="margin-top:0">
         <div class="panel reveal">
           <h3 style="margin-bottom:12px">Two evaluation tracks</h3>
           <ul class="ticks">
-            <li><b>Track A — Standardised harness.</b> Every model runs under the same controlled harness, tool permissions and conditions. The comparison track for underlying model capability.</li>
-            <li><b>Track B — Native harness.</b> Bring your own coding agent (e.g. a CLI agent). Measures the model-plus-harness system as users actually run it.</li>
-            <li><b>Never merged.</b> Results carry the harness name, version, configuration and model identifier; the two tracks are reported separately, always.</li>
+            <li><b>Track A — Standardised harness.</b> Every model runs under the same controlled harness, tool permissions and conditions. This is the comparison track for underlying model capability. Adapters: <code>mock</code>, <code>openai-agent</code>, <code>http-chat</code>.</li>
+            <li><b>Track B — Native harness.</b> Bring your own coding agent: <code>qcib configure --harness cli-agent --track b --cli-command "freebuff -p {prompt}"</code>. Measures the model-plus-harness system as users actually run it.</li>
+            <li><b>Never merged.</b> Every report records the harness name, version, configuration, track and model identifier. Track A and Track B results are reported separately, always.</li>
           </ul>
-          <p class="small" style="margin-top:12px">A plain chat-completion endpoint is not automatically an agent. Adapters declare their real capabilities; QCIB refuses assignments a harness cannot perform rather than degrading silently.</p>
         </div>
         <div class="panel reveal" style="--d:.08s">
           <h3 style="margin-bottom:12px">Secure execution</h3>
           <ul class="ticks">
-            <li>Hidden tests and repository commands run in a Docker sandbox: no network, CPU/memory limits, wall-clock timeout.</li>
-            <li>Hidden tests are mounted read-only and only during evaluation — never while the agent works, and never in its context.</li>
-            <li>If Docker is unavailable, affected tasks stop with an explanation. QCIB never falls back to unrestricted host execution.</li>
+            <li>The harness process runs on your host. Every command requested through the sandboxed tool executor, and every hidden-test run, executes in a Docker sandbox: no network, memory and CPU limits (default 1 GB / 1 CPU), workspace at <span class="num">/workspace</span>, and a wall-clock timeout.</li>
+            <li>Hidden tests are mounted read-only at <span class="num">/tests-hidden</span> only during scoring — never while the agent works, and never in its context.</li>
+            <li>If Docker is unavailable, affected tasks stop with an explanation. QCIB does not fall back to unrestricted host execution for these steps.</li>
+            <li><b>Track B limit:</b> your native agent runs on the host with your permissions, outside QCIB's sandbox. Hidden tests still run inside the sandbox.</li>
           </ul>
-          <p class="small" style="margin-top:12px">Containerisation is documented honestly as not being an absolute security boundary — see the repository's <a class="tlink" href="https://github.com/Quantico-code/qcib/blob/main/docs/security.md" target="_blank" rel="noopener">security notes</a>.</p>
+          <p class="small" style="margin-top:12px">Containerisation shares the host kernel and is not an absolute security boundary. QCIB documents this instead of overclaiming — see the <a class="tlink" href="https://github.com/Quantico-code/qcib/blob/main/docs/security.md" target="_blank" rel="noopener">security notes</a>. API keys are read from environment variables at run time and are never stored, printed, placed in reports or sent anywhere except your configured endpoint.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 5b. results preview (illustrative) ============ -->
+  <!-- ============ 5b. report preview (illustrative) ============ -->
 
-  <section class="section" id="results-preview">
+  <section class="section" id="report-preview">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow"><i></i>Results preview <span class="rs-label rs-estimate" style="margin-left:4px">illustrative example — not real data</span></span>
-        <h2>What a finished report looks like.</h2>
-        <p>Every run produces a self-contained HTML report. The numbers below are an illustrative example of the report format — they are not benchmark results, and no model has been scored.</p>
+        <span class="eyebrow"><i></i>Report format <span class="rs-label rs-estimate" style="margin-left:4px">illustrative example — not real data</span></span>
+        <h2>What a report looks like.</h2>
+        <p>Every run can produce a self-contained HTML report with inline styles and a score chart. The numbers below show the format only — they are not benchmark results, and no model has been scored.</p>
       </div>
       <div class="panel reveal">
         <div class="grid grid-3" style="margin-bottom:6px">
-          <div class="stat"><b>78.4</b><span>Overall score (illustrative)</span></div>
+          <div class="stat"><b>77.9</b><span>Overall score (illustrative)</span></div>
           <div class="stat"><b>2/3</b><span>Assignments completed (illustrative)</span></div>
-          <div class="stat"><b>11/14</b><span>Hidden tests passed (illustrative)</span></div>
+          <div class="stat"><b>19/27</b><span>Hidden tests passed (illustrative)</span></div>
         </div>
         <div class="rs-table-scroll" style="margin-top:14px">
           <table class="rs-table">
@@ -308,30 +346,73 @@
             </tbody>
           </table>
         </div>
-        <p class="small" style="margin-top:12px">The pilot suite covers a subset of the ten categories — untested categories appear as "—" and the overall score is renormalised over covered categories, as labelled in the report itself. Token usage appears where the harness exposes it, and is marked "unavailable" otherwise.</p>
+        <p class="small" style="margin-top:12px">The four "—" rows are the categories the pilot does not cover. The illustrative overall score (77.9) is the weighted mean of the six covered rows. Reports record the QCIB version, task-suite version (<code>pilot-1</code>), scoring version (<code>scoring-1.0</code>), harness, track, model and repetitions; label mock sessions and pilot status; and mark token usage "unavailable" when the harness does not expose it.</p>
       </div>
     </div>
   </section>
 
+  <!-- ============ 5c. method and status ============ -->
+
+  <section class="section" id="methodology">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i>Method and status</span>
+        <h2>What has run, and what has not.</h2>
+        <p>QCIB plans six stages from task design to publication. Here is the honest position of each one today.</p>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="panel reveal">
+          <h3 style="margin-bottom:12px">The six stages</h3>
+          <ul class="ticks">
+            <li><span class="rs-label rs-existing">In v0.1.0</span> <b>1 · Task design.</b> Three software-engineering assignments with defined inputs, environments, deliverables and rubrics.</li>
+            <li><span class="rs-label rs-existing">In v0.1.0</span> <b>2 · Test isolation.</b> Models receive equivalent instructions and tools. Hidden tests sit outside the agent workspace and are mounted only for scoring.</li>
+            <li><span class="rs-label rs-existing">In v0.1.0</span> <b>3 · Automated evaluation.</b> Hidden pytest files run in Docker; scores come from passed tests and observable runner outcomes.</li>
+            <li><span class="rs-label rs-proposed">Planned</span> <b>4 · Human assessment.</b> Structured human review for clarity, maintainability and explanation quality — not implemented in the pilot.</li>
+            <li><span class="rs-label rs-proposed">Planned</span> <b>5 · Statistical analysis.</b> Report sample sizes, uncertainty and limitations with every result. Runs support 1–5 repetitions; fewer than three repetitions gives no basis for a variance claim.</li>
+            <li><span class="rs-label rs-proposed">Planned</span> <b>6 · Publication of results.</b> Publish methodology, results and artefacts where licensing and security permit. Today the code and documentation are public; there are no results to publish.</li>
+          </ul>
+        </div>
+        <div class="panel reveal" style="--d:.08s">
+          <h3 style="margin-bottom:12px">Known limitations of v0.1.0</h3>
+          <ul class="ticks">
+            <li><b>Three assignments only.</b> The suite covers 6 of 10 categories and is not statistically mature. Pilot scores are not definitive rankings and do not predict full-suite performance.</li>
+            <li><b>No live model provider tested yet.</b> The agentic adapter loop is covered by tests against a local fixture server. Reports carry this note.</li>
+            <li><b>No leaderboard backend.</b> <code>qcib submit</code> and <code>--submit</code> exist, but there is nowhere to send data, so results stay local.</li>
+            <li><b>Human review is not implemented.</b> Pilot scores come only from automated tests and observable behaviour.</li>
+            <li><b>Efficiency metrics depend on the harness.</b> Token and cost figures are often "unavailable"; QCIB marks them as unavailable rather than estimating. Efficiency is kept separate from the intelligence score.</li>
+            <li><b>Track B runs outside the sandbox.</b> Your own agent runs on your host with your permissions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel reveal" style="margin-top:16px">
+        <h3 style="margin-bottom:12px">What QCIB aims to keep apart</h3>
+        <p>A single number hides more than it shows. The design separates five things:</p>
+        <ul class="ticks">
+          <li><b>Functional correctness</b> — does the produced code work?</li>
+          <li><b>Code quality</b> — is it code a team would want to keep?</li>
+          <li><b>Reasoning capability</b> — can the model decompose and plan, visibly?</li>
+          <li><b>Practical engineering usefulness</b> — does the end-to-end work hold up in a repository?</li>
+          <li><b>Computational efficiency</b> — what did the capability cost?</li>
+        </ul>
+        <p class="small" style="margin-top:12px">No claim is made that one score can capture every aspect of coding intelligence. QCIB is designed to report across dimensions, not to collapse them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. leaderboard ============ -->
+
   <section class="section" id="leaderboard">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow"><i></i>Leaderboards <span class="rs-label rs-estimate" style="margin-left:4px">coming soon</span></span>
-        <h2>Leaderboard coming soon.</h2>
-        <p>Three leaderboards are planned: Overall Coding Intelligence, Long-Context Intelligence, and Computational Efficiency — with standardised-harness (Track A) results and native-harness (Track B) results reported separately, never merged. No model has been evaluated yet; nothing below is a result. The shape of the table is shown so the community can challenge it before it exists.</p>
+        <span class="eyebrow"><i></i>Leaderboard <span class="rs-label rs-proposed" style="margin-left:4px">not available yet</span></span>
+        <h2>No leaderboard exists yet.</h2>
+        <p>No model has been evaluated, and QCIB publishes no rankings today. When a leaderboard exists, Track A (standardised harness) and Track B (native harness) results will be reported separately and never merged, with sample sizes, uncertainty and methodology alongside every score. Efficiency will stay separate from the intelligence score.</p>
       </div>
       <div class="panel reveal">
-        <div class="rs-table-scroll" style="margin-top:0">
-          <table class="rs-table">
-            <thead><tr><th>Model</th><th>Overall</th><th>Reasoning</th><th>Engineering</th><th>Efficiency</th></tr></thead>
-            <tbody>
-              <tr><td>To be evaluated</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-              <tr><td>To be evaluated</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-              <tr><td>To be evaluated</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="small" style="margin-top:14px">Model evaluations and public rankings will be introduced following the completion of the benchmark infrastructure and validation of the evaluation methodology. When results arrive, they will be published with sample sizes, uncertainty and methodology — not as bare numbers.</p>
+        <h3 style="margin-bottom:10px">Result submission today</h3>
+        <p>The client has an optional, opt-in submission command: <code>qcib configure --submit-endpoint https://&lt;leaderboard-backend&gt;/api/submissions</code>, then <code>qcib run --submit</code> or <code>qcib submit &lt;session-id&gt;</code>. The backend is not deployed in the pilot, so nothing is sent and results stay local. Submission never includes API keys, personal information, private user files or hidden benchmark answers.</p>
       </div>
 
       <div class="panel reveal" style="margin-top:16px">
@@ -348,47 +429,22 @@
     </div>
   </section>
 
-  <!-- ============ 6. frontier connection ============ -->
+  <!-- ============ 7. frontier connection ============ -->
 
   <section class="section" id="frontier-connection">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow"><i></i>Quanti Frontier connection</span>
         <h2>Beyond measuring intelligence.<br>Exploring how to build it more efficiently.</h2>
-        <p>QCIB provides the evaluation framework. <a class="tlink" href="../frontier.html">Quanti Frontier</a> is Quanti AI's proposed research initiative exploring specialised coding models and computationally efficient architectures. The two are intended to inform each other: the benchmark measures what the research builds, and the research pursues what the benchmark reveals.</p>
+        <p>QCIB provides the evaluation framework. <a class="tlink" href="../frontier.html">Quanti Frontier</a> is Quanti AI's proposed research initiative exploring specialised coding models and computationally efficient architectures. The two are intended to inform each other: the benchmark measures what the research builds, and the research pursues what the benchmark reveals. Both are in development or at proposal stage; neither has results to point at yet.</p>
       </div>
 
-      <div class="panel reveal fr-diagram">
-        <svg class="fr-flow" viewBox="0 0 968 190" role="img" aria-label="QCIB and Quanti Frontier informing each other: the benchmark measures what the research builds, and the research pursues what the benchmark reveals.">
-          <g class="fr-node fr-node-hi">
-            <rect x="40" y="40" width="300" height="110" rx="16"/><text x="190" y="70">QCIB</text>
-            <text x="190" y="96" class="fr-mono">evaluation framework</text>
-            <text x="190" y="118" class="fr-mono">what models can actually do</text>
-          </g>
-          <g class="fr-node">
-            <rect x="628" y="40" width="300" height="110" rx="16"/><text x="778" y="70">Quanti Frontier</text>
-            <text x="778" y="96" class="fr-mono">architecture &amp; capability research</text>
-            <text x="778" y="118" class="fr-mono">how to build models better</text>
-          </g>
-          <g class="fr-link">
-            <path d="M344 78h280"/>
-            <path d="M344 112h280" transform="translate(0,0)"/>
-            <path d="M344 78l14-6M344 78l14 6"/>
-            <path d="M624 118l14-6M624 118l14 6" transform="translate(-280,0)"/>
-          </g>
-          <text x="484" y="66" class="fr-mono">measures what the research builds</text>
-          <text x="484" y="140" class="fr-mono">pursues what the benchmark reveals</text>
-          <text x="484" y="176" class="fr-mono">neither initiative claims demonstrated superiority today — both are proposals</text>
-        </svg>
-        <p class="fr-cap">The intended relationship. Both initiatives are in development or at proposal stage; neither has results to point at yet.</p>
-      </div>
-
-      <div class="panel reveal" style="margin-top:16px">
+      <div class="panel reveal">
         <h3 style="margin-bottom:12px">Research themes at Quanti Frontier</h3>
         <div class="fr-tags">
           <span>Mixture-of-Experts architectures</span><span>Dynamic expert specialisation</span><span>Programming-language specialisation</span><span>Inference efficiency</span><span>Coding-model training &amp; fine-tuning</span><span>Benchmark-driven model development</span>
         </div>
-        <p class="small" style="margin-top:14px">These are research directions under proposal — including Progressive Expert Specialisation, the flagship MoE training methodology specified in full on the <a class="tlink" href="../frontier/progressive-expert-specialisation.html">research page</a>. No proposed architecture has demonstrated superiority, and none will be claimed until measured — by something exactly like this benchmark.</p>
+        <p class="small" style="margin-top:14px">These are research directions under proposal — including Progressive Expert Specialisation, the flagship MoE training methodology specified in full on the <a class="tlink" href="../frontier/progressive-expert-specialisation.html">research page</a>. No proposed architecture has demonstrated superiority, and none will be claimed until measured — by something like this benchmark.</p>
         <div class="btn-row" style="margin-top:18px">
           <a class="btn" href="../frontier.html">Explore Quanti Frontier</a>
           <a class="btn" href="../frontier/progressive-expert-specialisation.html">Read the flagship project</a>
@@ -397,7 +453,7 @@
     </div>
   </section>
 
-  <!-- ============ 7. collaboration ============ -->
+  <!-- ============ 8. collaboration ============ -->
 
   <section class="section" id="collaborate">
     <div class="wrap">
