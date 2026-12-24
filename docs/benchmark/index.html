@@ -1,17 +1,18 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quanti Code Intelligence Benchmark (QCIB) — coding-model evaluation, v0.1.1 pilot preview</title>
-<meta name="description" content="The Quanti Code Intelligence Benchmark (QCIB) is a free, open-source command-line benchmark for AI coding models and agents. Version 0.1.1 is a pilot with three repository assignments, hidden tests and weighted scoring. Model testing under way; no scores published yet.">
+<meta name="description" content="The Quanti Code Intelligence Benchmark (QCIB) is a free, open-source command-line benchmark for AI coding models and agents. Version 0.1.1 is a pilot with three repository assignments, hidden tests and weighted scoring across ten categories. Model testing under way; no scores published yet.">
 <meta name="theme-color" content="#050a26">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quanti AI">
 <meta property="og:title" content="Quanti Code Intelligence Benchmark (QCIB)">
-<meta property="og:description" content="A free, open-source command-line benchmark for AI coding models. v0.1.1 pilot preview: three assignments, hidden tests and weighted scoring. Model testing under way; no scores published yet.">
+<meta property="og:description" content="A free, open-source command-line benchmark for AI coding models. v0.1.1 pilot preview: three assignments, hidden tests and weighted scoring across ten categories. Model testing under way; no scores published yet.">
 <meta property="og:image" content="https://raw.githubusercontent.com/Quantico-code/modal-gpu-runner/main/brand/logo.png">
 <meta property="og:url" content="https://quanti-ai.co.uk/benchmark/">
 <meta name="twitter:card" content="summary_large_image">
@@ -77,7 +78,7 @@
       </div>
       <dl class="fr-status hero-rise" style="--i:5">
         <div><dt>Release status</dt><dd>v0.1.1 pilot preview — tag and GitHub Release published 21 December 2026</dd></div>
-        <div><dt>Pilot suite</dt><dd>3 assignments · 10 hidden test files · 27 tests · 6 of 10 scoring categories</dd></div>
+        <div><dt>Pilot suite</dt><dd>3 assignments · 15 hidden test files · 39 tests · all 10 scoring categories</dd></div>
         <div><dt>Model results</dt><dd>In progress. We are actively testing models through the pilot; no scores or rankings are published yet.</dd></div>
         <div><dt>Leaderboard</dt><dd>None yet. Result submission is built in and opt-in, but the receiving backend is not deployed.</dd></div>
       </dl>
@@ -92,8 +93,8 @@
         <h3 style="margin-bottom:12px">In short</h3>
         <ul class="ticks">
           <li><b>What it is.</b> A command-line benchmark that gives a coding agent a real repository task, then grades the result with hidden automated tests.</li>
-          <li><b>What works today.</b> You can install it from GitHub, run the 3-task pilot with your own model or with a no-model self-test, and get a scored report over the 6 categories the pilot covers.</li>
-          <li><b>What is not ready.</b> There are only 3 tasks, 4 categories are not yet tested, there is no leaderboard, no published model score, and no live model provider has been tested yet. First model runs are under way now, and results will be published here.</li>
+          <li><b>What works today.</b> You can install it from GitHub, run the 3-task pilot with your own model or with a no-model self-test, and get a scored report across all ten categories.</li>
+          <li><b>What is not ready.</b> There are only 3 tasks, there is no leaderboard, no published model score, and no live model provider has been tested yet. First model runs are under way now, and results will be published here.</li>
         </ul>
       </div>
     </div>
@@ -132,14 +133,14 @@
   <article class="qtx-card">
     <div class="qtx-card-head"><span class="qtx-name">unfamiliar-feature</span><span class="qtx-level qtx-med">Medium</span></div>
     <p>Work in <b>ledgerkit</b>, an existing ledger package. Add a CSV export both as a <code>Ledger.export_csv(path)</code> method and as an <code>export</code> CLI subcommand. The CSV needs an exact header, sorting by date then description, and two-decimal amounts. The public API and existing tests must stay intact.</p>
-    <div class="qtx-tags"><span>Code correctness</span><span>Long-horizon reliability</span></div>
-    <div class="qtx-meta">3 hidden test files · 5 tests</div>
+    <div class="qtx-tags"><span>Code correctness</span><span>Long-horizon reliability</span><span>Software architecture</span><span>Agentic autonomy</span></div>
+    <div class="qtx-meta">5 hidden test files · 9 tests</div>
   </article>
   <article class="qtx-card">
     <div class="qtx-card-head"><span class="qtx-name">multi-stage-debugging</span><span class="qtx-level qtx-med">Medium</span></div>
     <p>Work in <b>queueproc</b>, a small task-queue processor. Find and fix three interacting defects: retries are one short, the success rate counts tasks that never ran, and saved queues fail to load. Make the smallest correct change against the documented contracts.</p>
-    <div class="qtx-tags"><span>Debugging</span><span>Code correctness</span></div>
-    <div class="qtx-meta">3 hidden test files · 8 tests</div>
+    <div class="qtx-tags"><span>Debugging</span><span>Code correctness</span><span>Syntax &amp; language accuracy</span><span>Agentic autonomy</span></div>
+    <div class="qtx-meta">5 hidden test files · 13 tests</div>
   </article>
   <article class="qtx-card">
     <div class="qtx-card-head"><span class="qtx-name">long-context</span><span class="qtx-level qtx-hard">Hard</span></div>
@@ -179,7 +180,7 @@
           <div class="qtx-stat"><span class="qtx-num" id="qtxPrefill">—</span><span class="qtx-cap">prefill rate</span></div>
         </div>
         <div class="qtx-bar"><div class="qtx-fill" id="qtxFill"></div><span class="qtx-limit" id="qtxLimit">30 min limit</span></div>
-        <p class="qtx-assump">Default workload assumptions for v0.1.1: three assignments, about 24,000 prompt tokens (repository, task, rubric and agent turns) and about 6,000 generated tokens each. Estimates are rough, exclude model loading time, and every assignment still stops at its 30-minute cap. Tune both sliders to your hardware.</p>
+        <p class="qtx-assump">Default workload assumptions for v0.1.1: three assignments, about 28,000 prompt tokens (repository, task, rubric and agent turns) and about 7,000 generated tokens each. Estimates are rough, exclude model loading time, and every assignment still stops at its 30-minute cap. Tune both sliders to your hardware.</p>
       </div>
     </div>
   </section>
@@ -206,7 +207,7 @@
           <p>Does the agent preserve requirements and facts introduced earlier in the task?</p>
         </article>
         <article class="card reveal" style="--d:.1s">
-          <div class="meta"><span class="rs-label rs-proposed">Not yet covered</span></div>
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">12%</span><h3>Reasoning &amp; planning</h3>
           <p>Quality of decomposition, planning and tool selection before implementation.</p>
         </article>
@@ -216,7 +217,7 @@
           <p>Does it actually use relevant information when making implementation decisions?</p>
         </article>
         <article class="card reveal" style="--d:.06s">
-          <div class="meta"><span class="rs-label rs-proposed">Not yet covered</span></div>
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">10%</span><h3>Software architecture</h3>
           <p>Structural quality of the change: separation, layering, integration fit.</p>
         </article>
@@ -226,7 +227,7 @@
           <p>Fault identification and correctness of fixes.</p>
         </article>
         <article class="card reveal" style="--d:.02s">
-          <div class="meta"><span class="rs-label rs-proposed">Not yet covered</span></div>
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">10%</span><h3>Agentic autonomy</h3>
           <p>Effective autonomous tool use: command execution, file operations, self-correction.</p>
         </article>
@@ -236,7 +237,7 @@
           <p>Maintaining correctness across the whole assignment, end to end.</p>
         </article>
         <article class="card reveal" style="--d:.1s">
-          <div class="meta"><span class="rs-label rs-proposed">Not yet covered</span></div>
+          <div class="meta"><span class="rs-label rs-existing">In pilot</span></div>
           <span class="fr-num">7%</span><h3>Syntax &amp; language accuracy</h3>
           <p>Syntactic and idiomatic accuracy of the chosen language.</p>
         </article>
@@ -252,7 +253,7 @@
         <ul class="ticks">
           <li><b>1 · Criterion score.</b> Each hidden test file runs in the sandbox. Its score is tests passed ÷ tests run × 100. Partial credit comes from how finely the tests are split.</li>
           <li><b>2 · Category score.</b> The weighted mean of the criteria in that category, using the rubric weights.</li>
-          <li><b>3 · Overall score.</b> The weighted mean of the categories that have scores. A full pilot run covers 6 of the 10 categories, so a pilot score is not comparable to a full-suite score.</li>
+          <li><b>3 · Overall score.</b> The weighted mean of the categories that have scores. The pilot covers all 10 categories, but three assignments remain a small sample, so a pilot score is not comparable to a full-suite score.</li>
         </ul>
         <p class="small" style="margin-top:12px"><b>Not scored:</b> private chain-of-thought; style preferences with no rubric basis; anything the harness does not expose. In v0.1.1, scores come only from hidden automated tests. Human review is planned but not implemented in the pilot.</p>
       </div>
@@ -398,7 +399,7 @@
         <div class="panel reveal" style="--d:.08s">
           <h3 style="margin-bottom:12px">Known limitations of v0.1.1</h3>
           <ul class="ticks">
-            <li><b>Three assignments only.</b> The suite covers 6 of 10 categories and is not statistically mature. Pilot scores are not definitive rankings and do not predict full-suite performance.</li>
+            <li><b>Three assignments only.</b> The suite is not statistically mature. Pilot scores are not definitive rankings and do not predict full-suite performance.</li>
             <li><b>No live model provider tested yet.</b> The agentic adapter loop is covered by tests against a local fixture server; run metadata marks <code>live_verified: false</code>.</li>
             <li><b>No leaderboard backend.</b> <code>qcib submit</code> and <code>--submit</code> exist, but there is nowhere to send data, so results stay local.</li>
             <li><b>Human review is not implemented.</b> Pilot scores come only from hidden automated tests.</li>
@@ -583,7 +584,7 @@ document.querySelectorAll('.cmd-copy').forEach(function (button) {
 (function () {
   var bw = document.getElementById('qtxBw'), tps = document.getElementById('qtxTps');
   if (!bw || !tps) return;
-  var PROMPT = 24000, GEN = 6000, PREFILL_PER_GBPS = 60, LIMIT = 30 * 60;
+  var PROMPT = 28000, GEN = 7000, PREFILL_PER_GBPS = 60, LIMIT = 30 * 60;
   function fmt(s) { var m = Math.floor(s / 60), r = Math.round(s % 60); return m + ' min ' + (r < 10 ? '0' : '') + r + ' s'; }
   function calc() {
     var b = +bw.value, t = +tps.value;
