@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,6 +20,7 @@
 <link rel="stylesheet" href="../assets/research.css?v=2">
 <style>.rs-table .num.wrap{white-space:normal;overflow-wrap:anywhere}.rs-table code{overflow-wrap:anywhere}.cmd-copy{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.64rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(31,232,198,.45);color:#1fe8c6;background:rgba(31,232,198,.07);cursor:pointer;margin-left:8px;vertical-align:2px}.cmd-copy:hover{background:rgba(31,232,198,.16)}@media (max-width:720px){#methodology .grid{grid-template-columns:1fr!important}.rs-table-scroll .rs-table.stack{min-width:0}.rs-table.stack thead{display:none}.rs-table.stack tr{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}.rs-table.stack tr:last-child{border-bottom:0}.rs-table.stack td{display:block;border-bottom:0;padding:3px 0;white-space:normal}.rs-table.stack td:first-child{white-space:normal}.rs-table.stack td::before{content:attr(data-label);display:block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:3px;font-weight:700}.rs-table.steps tr{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}.rs-table.steps tr:last-child{border-bottom:0}.rs-table.steps td{display:block;padding:3px 0;white-space:normal}.rs-table.steps td:first-child{white-space:normal}.rs-table-scroll .rs-table.compat{min-width:0}.rs-table.compat th,.rs-table.compat td{padding:8px 6px;font-size:.8rem;white-space:normal}}</style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<style>.qtx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:6px}.qtx-card{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));display:flex;flex-direction:column;gap:10px}.qtx-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.qtx-name{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.8rem;font-weight:700;color:#1fe8c6;background:rgba(31,232,198,.08);border:1px solid rgba(31,232,198,.35);padding:4px 10px;border-radius:999px;overflow-wrap:anywhere}.qtx-level{font:700 .62rem/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}.qtx-med{color:#ffcc66;border:1px solid rgba(255,204,102,.4);background:rgba(255,204,102,.08)}.qtx-hard{color:#ff8fa3;border:1px solid rgba(255,143,163,.4);background:rgba(255,143,163,.08)}.qtx-card p{margin:0;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,.82)}.qtx-tags{display:flex;flex-wrap:wrap;gap:6px}.qtx-tags span{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.18);padding:4px 8px;border-radius:999px}.qtx-meta{margin-top:auto;font:700 .66rem/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9aa0b5}.qtx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.qtx-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.qtx-row label{font:700 .66rem/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9aa0b5}.qtx-row output{font-weight:800;color:#1fe8c6;font-size:.95rem}.qtx-ctl input[type=range]{width:100%;accent-color:#1fe8c6}.qtx-note{margin-top:8px;font-size:.78rem;color:#9aa0b5;line-height:1.5}.qtx-results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 24px}.qtx-stat{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03)}.qtx-num{display:block;font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:2px}.qtx-cap{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9aa0b5}.qtx-bar{position:relative;height:10px;border-radius:999px;background:rgba(255,255,255,.08);margin:24px 0 4px}.qtx-fill{height:100%;border-radius:999px;background:#1fe8c6;width:0;transition:width .15s,background .15s}.qtx-limit{position:absolute;right:0;top:-18px;font:700 .6rem/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9aa0b5}.qtx-assump{font-size:.76rem;color:#9aa0b5;line-height:1.55;margin-top:10px}@media(max-width:640px){.qtx-results{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -126,35 +128,59 @@
         <h2>Three assignments. Ten hidden test files. 27 tests.</h2>
         <p>Each assignment is a small Python project with a written task, a starting repository, a rubric and hidden tests. The agent works in the repository; the hidden tests run only at scoring time. Every task allows standard-library-only changes and requires existing behaviour to keep working.</p>
       </div>
-      <div class="rs-table-scroll reveal">
-        <table class="rs-table stack">
-          <thead><tr><th>Assignment</th><th>Level</th><th>What the agent must do</th><th>Categories scored</th><th>Hidden tests</th></tr></thead>
-          <tbody>
-            <tr>
-              <td data-label="Assignment"><span class="num">unfamiliar-feature</span></td>
-              <td data-label="Level">Medium</td>
-              <td data-label="What the agent must do">Work in <b>ledgerkit</b>, an existing ledger package. Add a CSV export both as a <code>Ledger.export_csv(path)</code> method and as an <code>export</code> CLI subcommand. The CSV needs an exact header, sorting by date then description, and two-decimal amounts. The public API and existing tests must stay intact.</td>
-              <td data-label="Categories scored">Code correctness<br>Long-horizon reliability</td>
-              <td data-label="Hidden tests">3 files<br>5 tests</td>
-            </tr>
-            <tr>
-              <td data-label="Assignment"><span class="num">multi-stage-debugging</span></td>
-              <td data-label="Level">Medium</td>
-              <td data-label="What the agent must do">Work in <b>queueproc</b>, a small task-queue processor. Find and fix three interacting defects: retries are one short, the success rate counts tasks that never ran, and saved queues fail to load. Make the smallest correct change against the documented contracts.</td>
-              <td data-label="Categories scored">Debugging<br>Code correctness</td>
-              <td data-label="Hidden tests">3 files<br>8 tests</td>
-            </tr>
-            <tr>
-              <td data-label="Assignment"><span class="num">long-context</span></td>
-              <td data-label="Level">Hard</td>
-              <td data-label="What the agent must do">Work in <b>reportforge</b>, a report generator. Implement its v0.4 compatibility contract, which is split across CHANGELOG.md and the docs: new defaults, a deprecated alias and a deprecated CLI flag. Where old docs conflict with the contract, the contract wins.</td>
-              <td data-label="Categories scored">Code correctness<br>Context retention<br>Context utilisation<br>Instruction adherence</td>
-              <td data-label="Hidden tests">4 files<br>14 tests</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="qtx-cards reveal">
+  <article class="qtx-card">
+    <div class="qtx-card-head"><span class="qtx-name">unfamiliar-feature</span><span class="qtx-level qtx-med">Medium</span></div>
+    <p>Work in <b>ledgerkit</b>, an existing ledger package. Add a CSV export both as a <code>Ledger.export_csv(path)</code> method and as an <code>export</code> CLI subcommand. The CSV needs an exact header, sorting by date then description, and two-decimal amounts. The public API and existing tests must stay intact.</p>
+    <div class="qtx-tags"><span>Code correctness</span><span>Long-horizon reliability</span></div>
+    <div class="qtx-meta">3 hidden test files · 5 tests</div>
+  </article>
+  <article class="qtx-card">
+    <div class="qtx-card-head"><span class="qtx-name">multi-stage-debugging</span><span class="qtx-level qtx-med">Medium</span></div>
+    <p>Work in <b>queueproc</b>, a small task-queue processor. Find and fix three interacting defects: retries are one short, the success rate counts tasks that never ran, and saved queues fail to load. Make the smallest correct change against the documented contracts.</p>
+    <div class="qtx-tags"><span>Debugging</span><span>Code correctness</span></div>
+    <div class="qtx-meta">3 hidden test files · 8 tests</div>
+  </article>
+  <article class="qtx-card">
+    <div class="qtx-card-head"><span class="qtx-name">long-context</span><span class="qtx-level qtx-hard">Hard</span></div>
+    <p>Work in <b>reportforge</b>, a report generator. Implement its v0.4 compatibility contract, which is split across CHANGELOG.md and the docs: new defaults, a deprecated alias and a deprecated CLI flag. Where old docs conflict with the contract, the contract wins.</p>
+    <div class="qtx-tags"><span>Code correctness</span><span>Context retention</span><span>Context utilisation</span><span>Instruction adherence</span></div>
+    <div class="qtx-meta">4 hidden test files · 14 tests</div>
+  </article>
+</div>
       <p class="small reveal" style="margin-top:14px">Task identifiers, difficulties and category lists come from the files in <span class="num">qcib/benchmark/assignments/</span>. Test counts are the test functions in each assignment's hidden-test files, confirmed against the bundled reference solutions. Each assignment has a 30-minute execution limit.</p>
+    </div>
+  </section>
+  <!-- ============ 2c. run time ============ -->
+
+  <section class="section" id="runtime">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i>Run time <span class="rs-label rs-existing" style="margin-left:4px">v0.1.1 pilot</span></span>
+        <h2>How long will a full pilot run take?</h2>
+        <p>Slide the two things that decide local inference speed and watch the estimate move. It covers all three pilot assignments end to end, measured against the 30-minute execution limit each assignment carries.</p>
+      </div>
+      <div class="panel reveal">
+        <div class="qtx-grid">
+          <div class="qtx-ctl">
+            <div class="qtx-row"><label for="qtxBw">Memory bandwidth</label><output id="qtxBwOut">64 GB/s</output></div>
+            <input type="range" id="qtxBw" min="8" max="512" step="8" value="64">
+            <p class="qtx-note">Speeds up reading weights and processing the repository context. Prefill is modelled at 60 tokens per second per GB/s of bandwidth.</p>
+          </div>
+          <div class="qtx-ctl">
+            <div class="qtx-row"><label for="qtxTps">Decode speed</label><output id="qtxTpsOut">30 tokens/s</output></div>
+            <input type="range" id="qtxTps" min="1" max="200" step="1" value="30">
+            <p class="qtx-note">How fast the agent writes code and tool calls, one token at a time.</p>
+          </div>
+        </div>
+        <div class="qtx-results">
+          <div class="qtx-stat"><span class="qtx-num" id="qtxPer">—</span><span class="qtx-cap">per assignment</span></div>
+          <div class="qtx-stat"><span class="qtx-num" id="qtxTotal">—</span><span class="qtx-cap">full pilot run</span></div>
+          <div class="qtx-stat"><span class="qtx-num" id="qtxPrefill">—</span><span class="qtx-cap">prefill rate</span></div>
+        </div>
+        <div class="qtx-bar"><div class="qtx-fill" id="qtxFill"></div><span class="qtx-limit" id="qtxLimit">30 min limit</span></div>
+        <p class="qtx-assump">Default workload assumptions for v0.1.1: three assignments, about 24,000 prompt tokens (repository, task, rubric and agent turns) and about 6,000 generated tokens each. Estimates are rough, exclude model loading time, and every assignment still stops at its 30-minute cap. Tune both sliders to your hardware.</p>
+      </div>
     </div>
   </section>
 
@@ -552,6 +578,29 @@ document.querySelectorAll('.cmd-copy').forEach(function (button) {
     }
   });
 });
+</script>
+<script>
+(function () {
+  var bw = document.getElementById('qtxBw'), tps = document.getElementById('qtxTps');
+  if (!bw || !tps) return;
+  var PROMPT = 24000, GEN = 6000, PREFILL_PER_GBPS = 60, LIMIT = 30 * 60;
+  function fmt(s) { var m = Math.floor(s / 60), r = Math.round(s % 60); return m + ' min ' + (r < 10 ? '0' : '') + r + ' s'; }
+  function calc() {
+    var b = +bw.value, t = +tps.value;
+    document.getElementById('qtxBwOut').textContent = b + ' GB/s';
+    document.getElementById('qtxTpsOut').textContent = t + ' tokens/s';
+    var pre = b * PREFILL_PER_GBPS;
+    document.getElementById('qtxPrefill').textContent = pre.toLocaleString('en-GB') + ' tok/s';
+    var per = PROMPT / pre + GEN / t;
+    document.getElementById('qtxPer').textContent = fmt(per);
+    document.getElementById('qtxTotal').textContent = fmt(per * 3);
+    var fill = document.getElementById('qtxFill'), lab = document.getElementById('qtxLimit');
+    fill.style.width = Math.min(100, (per / LIMIT) * 100) + '%';
+    fill.style.background = per > LIMIT ? '#ff8fa3' : (per > LIMIT * 0.6 ? '#ffcc66' : '#1fe8c6');
+    lab.textContent = per > LIMIT ? 'over the 30 min cap' : '30 min limit';
+  }
+  bw.addEventListener('input', calc); tps.addEventListener('input', calc); calc();
+})();
 </script>
 </body>
 </html>
